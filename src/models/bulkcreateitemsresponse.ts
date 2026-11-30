@@ -12,6 +12,7 @@ export type BulkCreateItemsResponse = {
   annotation_job_id?: string | null | undefined;
   evaluator_result_count?: number | null | undefined;
   evaluator_run_job_id?: string | null | undefined;
+  skipped_trace_ids?: Array<string> | null | undefined;
 };
 
 export const BulkCreateItemsResponse$zodSchema: z.ZodType<
@@ -35,5 +36,8 @@ export const BulkCreateItemsResponse$zodSchema: z.ZodType<
   ),
   new_item_ids: z.array(z.string()).nullable().optional().describe(
     "IDs of the items that were newly created",
+  ),
+  skipped_trace_ids: z.array(z.string()).nullable().optional().describe(
+    "IDs of the traces left out because they hold nothing to label, present only when you send `trace_ids`",
   ),
 });

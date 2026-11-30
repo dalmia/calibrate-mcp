@@ -9,17 +9,22 @@ import {
 } from "./annotationitempayload.js";
 
 export type BulkItemsRequest = {
-  items: Array<AnnotationItemPayload>;
+  items?: Array<AnnotationItemPayload> | null | undefined;
+  trace_ids?: Array<string> | null | undefined;
   annotator_id?: string | null | undefined;
 };
 
 export const BulkItemsRequest$zodSchema: z.ZodType<BulkItemsRequest> = z.object(
   {
     annotator_id: z.string().nullable().optional().describe(
-      "Annotator these initial annotations belong to. Required when any item carries annotations",
+      "Annotator these initial annotations belong to. Required when any item carries annotations. Not allowed with `trace_ids`",
     ),
-    items: z.array(AnnotationItemPayload$zodSchema).describe(
-      "Items to insert. Insertion order is preserved",
+    items: z.array(AnnotationItemPayload$zodSchema).nullable().optional()
+      .describe(
+        "Items to insert. Insertion order is preserved. Send this or `trace_ids`, not both",
+      ),
+    trace_ids: z.array(z.string()).nullable().optional().describe(
+      "IDs of the traces to add, one item per trace. An `llm` task takes traces from conversation agents and an `llm-general` task takes traces from basic agents. Send this or `items`, not both",
     ),
   },
 );
