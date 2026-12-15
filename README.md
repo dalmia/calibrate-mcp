@@ -62,3 +62,7 @@ Point Cursor at the local build by using `node` with the path to `bin/mcp-server
 
 - `npx @dalmia/calibrate-mcp start --help` — all flags and transports
 - [Calibrate docs](https://docs.calibrate.artpark.ai) — API reference
+
+## License
+
+This project is licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0). See [LICENSE](LICENSE).
