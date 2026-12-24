@@ -48,6 +48,7 @@ export type CreateJobsRequest = {
   q?: string | null | undefined;
   evaluator_ids?: Array<string> | null | undefined;
   comments_enabled?: boolean | undefined;
+  show_rating_scores?: boolean | undefined;
   reasoning_mode?: ReasoningMode | undefined;
   evaluator_reasoning_modes?:
     | { [k: string]: EvaluatorReasoningModes }
@@ -83,5 +84,8 @@ export const CreateJobsRequest$zodSchema: z.ZodType<CreateJobsRequest> = z
     ),
     select_all: z.boolean().default(false).describe(
       "When `true`, assign every item in the task and ignore `item_ids`. Set `q` to assign only items whose name matches it",
+    ),
+    show_rating_scores: z.boolean().default(true).describe(
+      "When `true`, the labelling form shows the score beside the name of each option on rating evaluators. `false` shows the name only",
     ),
   });
