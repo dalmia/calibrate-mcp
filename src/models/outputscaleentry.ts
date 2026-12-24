@@ -20,7 +20,7 @@ export type OutputScaleEntry = {
 export const OutputScaleEntry$zodSchema: z.ZodType<OutputScaleEntry> = z.object(
   {
     color: z.string().nullable().optional().describe(
-      "Color to show for this row. Omit for the default",
+      "Color to show for this row, one of `red`, `amber`, `green`, `blue`, `purple`, `pink` or `grey`. Omit for the default",
     ),
     description: z.string().nullable().optional().describe(
       "Rubric text for this row, added to the judge prompt. Omit to leave this row undescribed",
