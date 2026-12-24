@@ -19,7 +19,7 @@ export type AnnotationItemPayload = {
 export const AnnotationItemPayload$zodSchema: z.ZodType<AnnotationItemPayload> =
   z.object({
     annotations: z.record(z.string(), z.any()).nullable().optional().describe(
-      "Human annotations to seed, keyed by evaluator ID. Each evaluator ID must be linked to the task. Put the judgement in `value`, a bool for binary or a number for rating, with optional `reasoning`. Requires `annotator_id`",
+      "Human annotations to seed, keyed by evaluator ID. Each evaluator ID must be linked to the task. Put the judgement in `value`, a bool for binary or one of the scale's numbers for rating, with optional `reasoning`. Requires `annotator_id`",
     ),
     evaluator_results: z.record(z.string(), z.any()).nullable().optional()
       .describe(
