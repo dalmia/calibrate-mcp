@@ -1,6 +1,6 @@
 {
   "name": "@dalmia/calibrate-mcp",
-  "version": "0.0.117",
+  "version": "0.0.118",
   "author": "Speakeasy",
   "type": "module",
   "sideEffects": false,

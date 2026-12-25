@@ -32,7 +32,7 @@ generation:
     skipResponseBodyAssertions: false
   repoUrl: https://github.com/dalmia/calibrate-mcp
 mcp-typescript:
-  version: 0.0.117
+  version: 0.0.118
   additionalDependencies:
     dependencies: {}
     devDependencies: {}
