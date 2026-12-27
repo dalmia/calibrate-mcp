@@ -80,7 +80,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "CalibrateMcp",
-    version: "0.0.119",
+    version: "0.0.120",
   });
 
   const getClient = deps.getSDK || (() =>

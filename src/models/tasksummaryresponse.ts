@@ -37,6 +37,10 @@ export type TaskSummaryResponse = {
   annotators: Array<{ [k: string]: any }>;
   rows: Array<{ [k: string]: any }>;
   item_comments?: { [k: string]: any } | null | undefined;
+  cannot_rate_items?:
+    | { [k: string]: { [k: string]: string } }
+    | null
+    | undefined;
   pagination: PaginationMeta;
   AdditionalProperties?: { [k: string]: any };
 };
@@ -47,6 +51,10 @@ export const TaskSummaryResponse$zodSchema: z.ZodType<TaskSummaryResponse> =
       annotators: z.array(z.record(z.string(), z.any())).describe(
         "The annotators who labelled or commented on items in the task, stable across pages",
       ),
+      cannot_rate_items: z.record(z.string(), z.record(z.string(), z.string()))
+        .nullable().optional().describe(
+          "Items an annotator marked as ones they cannot rate, keyed by item ID, then annotator ID, with the reason they gave. That annotator's labels on the item are left out of `rows` and of every agreement number",
+        ),
       evaluators: z.array(z.record(z.string(), z.any())).describe(
         "The task's evaluators, stable across pages, each with its live rubric",
       ),
@@ -66,6 +74,9 @@ export const TaskSummaryResponse$zodSchema: z.ZodType<TaskSummaryResponse> =
 export const TaskSummaryResponse$zodSchemaOutbound: z.ZodType<any> = z.object({
   AdditionalProperties: z.record(z.string(), z.any()).optional(),
   annotators: z.array(z.record(z.string(), z.any())),
+  cannot_rate_items: z.nullable(
+    z.record(z.string(), z.record(z.string(), z.string())),
+  ).optional(),
   evaluators: z.array(z.record(z.string(), z.any())),
   item_comments: z.nullable(z.record(z.string(), z.any())).optional(),
   pagination: PaginationMeta$zodSchema,
