@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod";
+import { ItemFile, ItemFile$zodSchema } from "./itemfile.js";
 
 /**
  * Text with a display name and other forms of it, sent in place of a plain string
@@ -11,11 +12,15 @@ export type TurnText = {
   content: string;
   label?: string | null | undefined;
   versions?: { [k: string]: string } | null | undefined;
+  file?: ItemFile | null | undefined;
 };
 
 export const TurnText$zodSchema: z.ZodType<TurnText> = z.object({
   content: z.string().describe(
     "The text the LLM judge reads and annotators see by default",
+  ),
+  file: ItemFile$zodSchema.nullable().optional().describe(
+    "File shown to annotators inside this message. For a voice note, put its transcript in `content`. Evaluators cannot run on an item with an image, a video, or a voice note without a transcript",
   ),
   label: z.string().nullable().optional().describe(
     "Display name for the text in `content`, shown to annotators",

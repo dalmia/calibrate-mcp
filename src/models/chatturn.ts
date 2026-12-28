@@ -4,6 +4,7 @@
 
 import * as z from "zod";
 import { collectExtraKeys as collectExtraKeys$ } from "../lib/schemas.js";
+import { ItemFile, ItemFile$zodSchema } from "./itemfile.js";
 
 /**
  * One message in a conversation, in OpenAI chat format
@@ -13,6 +14,7 @@ export type ChatTurn = {
   content?: string | null | undefined;
   label?: string | null | undefined;
   versions?: { [k: string]: string } | null | undefined;
+  file?: ItemFile | null | undefined;
   AdditionalProperties?: { [k: string]: any };
 };
 
@@ -20,6 +22,9 @@ export const ChatTurn$zodSchema: z.ZodType<ChatTurn> = collectExtraKeys$(
   z.object({
     content: z.string().nullable().optional().describe(
       "Message text. Omit for turns that only carry tool calls",
+    ),
+    file: ItemFile$zodSchema.nullable().optional().describe(
+      "File shown to annotators inside this message. For a voice note, put its transcript in `content`. Evaluators cannot run on an item with an image, a video, or a voice note without a transcript",
     ),
     label: z.string().nullable().optional().describe(
       "Display name for the text in `content`, shown to annotators",
@@ -40,6 +45,7 @@ export const ChatTurn$zodSchema: z.ZodType<ChatTurn> = collectExtraKeys$(
 export const ChatTurn$zodSchemaOutbound: z.ZodType<any> = z.object({
   AdditionalProperties: z.record(z.string(), z.any()).optional(),
   content: z.nullable(z.string()).optional(),
+  file: z.nullable(ItemFile$zodSchema).optional(),
   label: z.nullable(z.string()).optional(),
   role: z.string(),
   versions: z.nullable(z.record(z.string(), z.string())).optional(),
