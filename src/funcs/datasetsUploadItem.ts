@@ -24,23 +24,23 @@ import {
 } from "../models/errors/httpclienterrors.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
 import {
-  UploadSttItemDatasetsDatasetIdItemsUploadPostRequest,
-  UploadSttItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema,
-} from "../models/uploadsttitemdatasetsdatasetiditemsuploadpostop.js";
+  UploadItemDatasetsDatasetIdItemsUploadPostRequest,
+  UploadItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema,
+} from "../models/uploaditemdatasetsdatasetiditemsuploadpostop.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { isBlobLike } from "../types/blobs.js";
 import { Result } from "../types/fp.js";
 import { isReadableStream } from "../types/streams.js";
 
 /**
- * Upload STT dataset item
+ * Upload dataset item
  *
  * @remarks
- * Upload one audio clip with its transcript and append it to an STT dataset
+ * Add one item to a dataset: a WAV file with its transcript for STT, or only the text for TTS
  */
 export function datasetsUploadItem(
   client$: CalibrateMcpCore,
-  request: UploadSttItemDatasetsDatasetIdItemsUploadPostRequest,
+  request: UploadItemDatasetsDatasetIdItemsUploadPostRequest,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -63,7 +63,7 @@ export function datasetsUploadItem(
 
 async function $do(
   client$: CalibrateMcpCore,
-  request: UploadSttItemDatasetsDatasetIdItemsUploadPostRequest,
+  request: UploadItemDatasetsDatasetIdItemsUploadPostRequest,
   options?: RequestOptions,
 ): Promise<
   [
@@ -83,9 +83,7 @@ async function $do(
   const parsed$ = safeParse(
     request,
     (value$) =>
-      UploadSttItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema.parse(
-        value$,
-      ),
+      UploadItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema.parse(value$),
     "Input validation failed",
   );
   if (!parsed$.ok) {
@@ -93,34 +91,38 @@ async function $do(
   }
   const payload$ = parsed$.value;
   const body$ = new FormData();
-  if (isBlobLike(payload$.body.audio)) {
-    const file = payload$.body.audio;
-    const blob = await normalizeBlob(file);
-    const name = "name" in file ? (file.name as string) : undefined;
-    appendForm(body$, "audio", blob, name);
-  } else if (isReadableStream(payload$.body.audio.content)) {
-    const buffer = await readableStreamToArrayBuffer(
-      payload$.body.audio.content,
-    );
-    const contentType = getContentTypeFromFileName(payload$.body.audio.fileName)
-      || "application/octet-stream";
-    appendForm(
-      body$,
-      "audio",
-      bytesToBlob(buffer, contentType),
-      payload$.body.audio.fileName,
-    );
-  } else {
-    const contentType = getContentTypeFromFileName(payload$.body.audio.fileName)
-      || "application/octet-stream";
-    appendForm(
-      body$,
-      "audio",
-      bytesToBlob(payload$.body.audio.content, contentType),
-      payload$.body.audio.fileName,
-    );
-  }
   appendForm(body$, "text", payload$.body.text);
+  if (payload$.body.audio !== undefined) {
+    if (isBlobLike(payload$.body.audio)) {
+      const file = payload$.body.audio;
+      const blob = await normalizeBlob(file);
+      const name = "name" in file ? (file.name as string) : undefined;
+      appendForm(body$, "audio", blob, name);
+    } else if (isReadableStream(payload$.body.audio.content)) {
+      const buffer = await readableStreamToArrayBuffer(
+        payload$.body.audio.content,
+      );
+      const contentType =
+        getContentTypeFromFileName(payload$.body.audio.fileName)
+        || "application/octet-stream";
+      appendForm(
+        body$,
+        "audio",
+        bytesToBlob(buffer, contentType),
+        payload$.body.audio.fileName,
+      );
+    } else {
+      const contentType =
+        getContentTypeFromFileName(payload$.body.audio.fileName)
+        || "application/octet-stream";
+      appendForm(
+        body$,
+        "audio",
+        bytesToBlob(payload$.body.audio.content, contentType),
+        payload$.body.audio.fileName,
+      );
+    }
+  }
 
   const pathParams$ = {
     dataset_id: encodeSimple("dataset_id", payload$.dataset_id, {
@@ -145,7 +147,7 @@ async function $do(
   const context = {
     options: client$._options,
     baseURL: options?.serverURL ?? client$._baseURL ?? "",
-    operationID: "upload_stt_item_datasets__dataset_id__items_upload_post",
+    operationID: "upload_item_datasets__dataset_id__items_upload_post",
     oAuth2Scopes: null,
     resolvedSecurity: requestSecurity,
     securitySource: client$._options.security,

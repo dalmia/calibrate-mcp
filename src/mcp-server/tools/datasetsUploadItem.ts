@@ -3,22 +3,23 @@
  */
 
 import { datasetsUploadItem } from "../../funcs/datasetsUploadItem.js";
-import { UploadSttItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema } from "../../models/uploadsttitemdatasetsdatasetiditemsuploadpostop.js";
+import { UploadItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema } from "../../models/uploaditemdatasetsdatasetiditemsuploadpostop.js";
 import { formatResult, ToolDefinition } from "../tools.js";
 
 const args = {
-  request: UploadSttItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema,
+  request: UploadItemDatasetsDatasetIdItemsUploadPostRequest$zodSchema,
 };
 
 export const tool$datasetsUploadItem: ToolDefinition<typeof args> = {
   name: "upload-dataset-item",
-  description: `Upload one WAV clip (at most 25 MB and 10 minutes) with its
-ground-truth transcript and append it to an STT dataset in the
-caller's org.
+  description:
+    `Append one item to a dataset in the caller's org. For an STT dataset,
+send a WAV clip (at most 25 MB and 10 minutes) with its ground-truth
+transcript. For a TTS dataset, send only the text.
 `,
   scopes: ["write"],
   annotations: {
-    "title": "Upload STT dataset item",
+    "title": "Upload dataset item",
     "destructiveHint": false,
     "idempotentHint": false,
     "openWorldHint": true,
