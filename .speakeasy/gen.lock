@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
-id: 8cdd989f-04ba-487c-9d21-98a93f9373ea
+id: 759a7cf5-0927-4e69-be42-201885a2ee56
 management:
   docChecksum: 51675997207b5602df1966f54e6c7423
   docVersion: 0.1.0
   speakeasyVersion: 1.788.1
   generationVersion: 2.915.1
-  releaseVersion: 0.0.124
-  configChecksum: 36a366751778f1c7c90ed964970a5f01
+  releaseVersion: 0.0.125
+  configChecksum: 0f46e4e2a7b7b9b5d32c0c39b55ba913
   repoURL: https://github.com/dalmia/calibrate-mcp
   installationURL: https://github.com/dalmia/calibrate-mcp
 persistentEdits:
-  generation_id: a3c62308-ac51-4b41-91a9-305b05aa5630
-  pristine_commit_hash: 626fce8cd9bfc8461b7c5be441124950d1fb07bd
-  pristine_tree_hash: 0a401f6473d34b13502366501d57152fa01a8c98
+  generation_id: 83873f47-5128-4059-bd1a-968f5a0c7ee9
+  pristine_commit_hash: ed9cf4337a9c0ede6f7390f6cb8b3a6d5d065a34
+  pristine_tree_hash: 94e89162bb21606b133a98e55bece0eb79020d3e
 features:
   mcp-typescript:
     additionalDependencies: 0.1.0
@@ -53,8 +53,8 @@ trackedFiles:
     pristine_git_object: a39a94bb4feed4bbd988dabdde2e6c5caf3d0d27
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:48eea1264a0d3cb672c21d3c51c19a303b4c42f8
-    pristine_git_object: f62c3fdb4186ecc24db53ca6b43868b90653c7c3
+    last_write_checksum: sha1:94f070e3f2c23d845cb8fbf853f00e3078a47f7e
+    pristine_git_object: 5538eb45d0a55df43e5f324a7904886d5f7ab685
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ba4cbfb98a88ee288942d4e0e7a792171569b0f8
@@ -265,16 +265,16 @@ trackedFiles:
     pristine_git_object: 9c36bf01332084f735909a71036c3544cc4c7e3a
   src/landing-page.ts:
     id: ef64a6ee46d7
-    last_write_checksum: sha1:50610676fe2cd4a63769b9bb624188a3fe79759e
-    pristine_git_object: f39339aa47fd48d0d641fe522d12b0e980799dad
+    last_write_checksum: sha1:bb81fd0e5c66c6ff905ea62f31599cadbcb6ac0f
+    pristine_git_object: f788a4f138ed67ad7360404ee0e17f0f4780a333
   src/lib/base64.ts:
     id: "598522066688"
     last_write_checksum: sha1:e9f04a037018040361043104960982f7c22db52d
     pristine_git_object: d4bd8b341290e7a828a171d840bd0b0fff7c7cd7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:b4930f23fc51add888197d920245b601cb9f2657
-    pristine_git_object: 51742e292e393ac89f924422399f05cb524d6171
+    last_write_checksum: sha1:8612fbf30344d12ff96e0de3efd96189f4e3ca33
+    pristine_git_object: fb225113690c41a367abef310f48a75a952e57e0
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:3ff4ad6809b749125820fd39c01427b84d3fe0d6
@@ -361,8 +361,8 @@ trackedFiles:
     pristine_git_object: b42d7cda985b8199f2245063f22bb68efb5ecdd0
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:48a1cff9d1ce8f9d20bb8a168b45a3f517fcdeef
-    pristine_git_object: 97161271ed95c8f411738e8513d8d7cf10996266
+    last_write_checksum: sha1:fe69c5e444839bd8326cb5f37cd6ac1c072ddd2f
+    pristine_git_object: e32dd04820a8a4f430a69b62bc739ac9132f81d2
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:dde03ff7d9c2659a0c3a4e2aa21d615a0b4f2b0b
@@ -377,8 +377,8 @@ trackedFiles:
     pristine_git_object: cb8330e4ae705d283de6ab337eefd3b4b8191fca
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:77d552c14eed07e25dffad81e8dd3b19d25ddec6
-    pristine_git_object: 81f4865e92c299c458e9837fc9299a92224d7afe
+    last_write_checksum: sha1:cb7da8e77f9a2294771f00935a8b26beaa293f1e
+    pristine_git_object: 898197b2cecafee8c4af54778c9ad39f4e6e4d98
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:19c9034032819a14f15c430de4350c8aba99d725
