@@ -8,6 +8,6 @@ export type Security = { ApiKeyAuth: string };
 
 export const Security$zodSchema: z.ZodType<Security> = z.object({
   ApiKeyAuth: z.string().describe(
-    "Workspace API key. Create one under Workspace settings → API keys.",
+    "Workspace API key. Create one under Your workspace → API keys.",
   ),
 });
