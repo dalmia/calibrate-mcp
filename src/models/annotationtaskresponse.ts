@@ -4,6 +4,10 @@
 
 import * as z from "zod";
 import { ClosedEnum } from "../types/enums.js";
+import {
+  AnnotationTaskSettings,
+  AnnotationTaskSettings$zodSchema,
+} from "./annotationtasksettings.js";
 
 /**
  * Task type. Determines the shape of each item's payload.
@@ -49,6 +53,7 @@ export type AnnotationTaskResponse = {
   name: string;
   type: AnnotationTaskResponseType;
   description?: string | null | undefined;
+  settings: AnnotationTaskSettings;
   created_at: string;
   updated_at: string;
   evaluators?: Array<{ [k: string]: any }> | undefined;
@@ -81,6 +86,7 @@ export const AnnotationTaskResponse$zodSchema: z.ZodType<
     "The task's labelling jobs. You get these when you fetch one task by ID, not when you list tasks",
   ),
   name: z.string().describe("Name of the task"),
+  settings: AnnotationTaskSettings$zodSchema,
   type: AnnotationTaskResponseType$zodSchema.describe(
     "Task type. Determines the shape of each item's payload.\n- `stt`: judge a transcript on its own\n- `llm`: judge one response with its conversation history\n- `llm-general`: judge a standalone `input -> output` pair\n- `conversation`: judge a full conversation",
   ),
